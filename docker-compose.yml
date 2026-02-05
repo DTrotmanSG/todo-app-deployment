@@ -1,0 +1,19 @@
+services:
+  backend:
+    build: ./backend
+    container_name: backend
+    volumes:
+      - backend_data:/data
+    restart: unless-stopped
+
+  web:
+    build: ./frontend
+    container_name: web
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+
+volumes:
+  backend_data:
